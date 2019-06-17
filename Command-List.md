@@ -10,8 +10,8 @@
 ### /pager
 ##### From already being tuned, will turn off pager.
 ***
-### /page <tones>
+### /page <tones\>
 ##### If no other tones are currently being paged, will page entered tones.
 ***
-### /firesiren <stations>
+### /firesiren <stations\>
 ##### If no other sirens are currently being sounded, will page fire siren at entered stations. Put a space between each station.
