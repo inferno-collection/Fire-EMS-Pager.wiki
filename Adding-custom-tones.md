@@ -1,6 +1,10 @@
 # How to install custom tones
 ### This works for both adding new tones, and replacing default ones
 
+***
+Video tutorial coming soon
+***
+
 1. Open the top level folder (resources/[inferno-collection]/inferno-fire-ems-pager)
 2. Open the `__resource.lua` file
 3. Find this section, near the bottom:
