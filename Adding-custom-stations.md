@@ -41,3 +41,5 @@ table.insert(fireSiren.stations, {name = "center", loc = vector3(0, 0, 0)}) -- C
 6. Enjoy!
 ***
 Note: Ensure the `name = ""` is unqiue, and only one word, also make your Vector3 arguments are floats (numbers with decimals)
+
+If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact me on Discord](https://discord.gg/k3Jm6va).
