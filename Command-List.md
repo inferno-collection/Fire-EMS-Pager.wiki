@@ -1,6 +1,10 @@
 # Commands List for Fire/EMS Pager + Fire Siren
 
 <required\> {optional}
+***
+### Commands explained in more detail in Development Showcase video
+[![Watch the Development Showcase video](https://img.youtube.com/vi/ItzmndFpmpc/maxresdefault.jpg)](https://www.youtube.com/watch?v=ItzmndFpmpc)
+***
 
 ***
 
