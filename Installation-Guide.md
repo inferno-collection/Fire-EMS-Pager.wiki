@@ -8,4 +8,6 @@
 
 ***
 
-Note: All Inferno collection resources are stored in the "[inferno collection]" folder, and as you add more Inferno resources, you can just merge the new resources with the old ones.
+Note: All Inferno Collection resources are stored in the "[inferno collection]" folder, and as you add more Inferno resources, you can just merge the new resources with the old ones.
+
+If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact me on Discord](https://discord.gg/k3Jm6va).
