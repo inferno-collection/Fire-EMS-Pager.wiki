@@ -3,6 +3,25 @@
 ### whitelist.json
 Inside the resource folder, you will see a file called `whitelist.json`, if you want to use a whitelist, you will need to edit this file.
 
+To disable the whitelist, find this section near the top of `client.lua`:
+```lua
+-- Local whitelist variable
+local whitelist = {}
+-- Boolean for whether the whitelist is enabled
+whitelist.enabled = true
+-- All whitelisted ids
+whitelist.ids = {}
+-- Whitelist variable for commands
+whitelist.command = {}
+-- Boolean for whether player is whitelisted for pager command
+whitelist.command.pager = false
+-- Boolean for whether player is whitelisted for page command
+whitelist.command.page = false
+-- Boolean for whether player is whitelisted for firesiren command
+whitelist.command.firesiren = false
+```
+Then, change `whitelist.enabled = true` to `whitelist.enabled = false`. The whitelist is now disabled.
+
 By default, the file contains one entry, as seen here:
 ```json
 [
