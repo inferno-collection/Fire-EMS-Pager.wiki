@@ -39,4 +39,4 @@ config.tones = {"medical", "rescue", "fire", "other", "myNewTone"}
 ***
 Note: Make sure your MP3 file name, file path in `__resource.lua`, and name in `client.lua` are all the same. If you add a tone longer than 7 seconds, you will need to edit `config.waitTime = 7500` in the config of your `client.lua` file, please note this is not advised, as FiveM does not like large sound files. If you tone abruptly stops playing halfway through a page, or repeats a few times, this is the issue, and you will need to reduce its file size.
 
-If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact me on Discord](https://discord.gg/k3Jm6va).
+If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact me on Discord](https://discord.gg/5GZ3Jzt).
