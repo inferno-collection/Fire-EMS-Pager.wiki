@@ -1,1 +1,1 @@
-[Discord](https://discord.gg/k3Jm6va) | [Inferno Youtube](https://www.youtube.com/channel/UCRPYa8ZryRy3wjQ9av9RW0Q)
+[Discord](https://discord.gg/5GZ3Jzt) | [Inferno Youtube](https://www.youtube.com/channel/UCRPYa8ZryRy3wjQ9av9RW0Q)
