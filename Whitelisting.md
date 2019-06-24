@@ -7,14 +7,14 @@ By default, the file contains one entry, as seen here:
 ```json
 [
 	{
-		"steamid"	:	"steam:1100001076264E1",
+		"steamhex"	:	"steam:1100001076264E1",
 		"pager"		:	true,
 		"page"		:	true,
 		"firesiren"	:	true
 	}
 ]
 ```
-* `steamid` - A user's steam id
+* `steamhex` - A user's steam hex id, you can find it using http://vacbanned.com/ (Steam3 ID (64bit) -> (Hex), prefixed with `steam:` as seen in the example above)
 * `pager` - Whether or not this person can use the pager command
 * `page` - Whether or not this person can use the page command
 * `firesiren` - Whether or not this person can use the firesiren command
@@ -23,19 +23,19 @@ To add more users, simply copy the entry, making sure to add a `,` after each en
 ```json
 [
 	{
-		"steamid"	:	"steam:1",
+		"steamhex"	:	"steam:1",
 		"pager"		:	true,
 		"page"		:	true,
 		"firesiren"	:	true
 	},
 	{
-		"steamid"	:	"steam:2",
+		"steamhex"	:	"steam:2",
 		"pager"		:	true,
 		"page"		:	true,
 		"firesiren"	:	true
 	},
 	{
-		"steamid"	:	"steam:3",
+		"steamhex"	:	"steam:3",
 		"pager"		:	true,
 		"page"		:	true,
 		"firesiren"	:	true
