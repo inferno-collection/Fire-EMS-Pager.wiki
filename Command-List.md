@@ -5,9 +5,6 @@
 ### Commands explained in more detail in Development Showcase video
 [![Watch the Development Showcase video](https://img.youtube.com/vi/ItzmndFpmpc/maxresdefault.jpg)](https://www.youtube.com/watch?v=ItzmndFpmpc)
 ***
-
-***
-
 ### /pager {tones}
 ##### From the pager being off, enter the tones you want to be tuned to, or if already tuned, all the tones you want to be retuned to.
 ***
