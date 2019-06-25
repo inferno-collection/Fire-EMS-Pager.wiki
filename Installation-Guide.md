@@ -1,5 +1,10 @@
 # How to install Fire/EMS Pager
 
+***
+### Video Tutorial
+[![Watch the Video Tutorial](https://img.youtube.com/vi/7ri7Ubpy7t8/maxresdefault.jpg)](https://www.youtube.com/watch?v=7ri7Ubpy7t8)
+***
+
 1. [Download a copy from the repo](https://github.com/inferno-collection/Fire-EMS-Pager/archive/master.zip).
 2. Open the top level folder "Inferno-Fire-EMS-Pager-master".
 3. Move the "[inferno collection]" folder into your resources folder for your server.
