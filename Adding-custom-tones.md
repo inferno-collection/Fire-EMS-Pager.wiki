@@ -2,7 +2,8 @@
 ### This works for both adding new tones, as well as replacing default tones
 
 ***
-Video tutorial coming soon
+### Video Tutorial
+[![Watch the Video Tutorial](https://img.youtube.com/vi/7ri7Ubpy7t8/maxresdefault.jpg)](https://www.youtube.com/watch?v=7ri7Ubpy7t8&start=277)
 ***
 
 1. Open the top level folder (resources/[inferno-collection]/inferno-fire-ems-pager)
