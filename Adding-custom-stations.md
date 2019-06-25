@@ -2,7 +2,8 @@
 ### How to add custom stations to your configuration
 
 ***
-Video tutorial coming soon
+### Video Tutorial
+[![Watch the Video Tutorial](https://img.youtube.com/vi/7ri7Ubpy7t8/maxresdefault.jpg)](https://www.youtube.com/watch?v=7ri7Ubpy7t8&start=350)
 ***
 
 1. Download and install [Show-Coords](https://github.com/IllusiveTea/show-coords) by [IllusiveTea](https://github.com/IllusiveTea/)
