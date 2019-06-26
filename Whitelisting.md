@@ -1,5 +1,10 @@
 # Understanding whitelisting
 
+***
+### Video Tutorial
+[![Watch the Video Tutorial](https://img.youtube.com/vi/7ri7Ubpy7t8/maxresdefault.jpg)](https://www.youtube.com/watch?v=7ri7Ubpy7t8&start=105)
+***
+
 ### whitelist.json
 Inside the resource folder, you will see a file called `whitelist.json`, if you want to use a whitelist, you will need to edit this file.
 
