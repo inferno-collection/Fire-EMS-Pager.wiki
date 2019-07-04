@@ -1,6 +1,6 @@
 # How to sound the fire siren from an external resource
 ### If you want to connect the Fire/EMS Pager + Fire Siren resource with other resources, follow this guide.
-##### > Warning: Advanced tutorial.
+##### > Warning: Advanced Tutorial
 ***
 1. Open the top level folder (resources/[inferno-collection]/inferno-fire-ems-pager)
 2. Open the `__resource.lua` file
