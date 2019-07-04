@@ -7,4 +7,4 @@
   * [Whitelisting](https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Whitelisting)
 * [Advanced Tutorials](https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Advanced-Tutorials)
   * [Calling the fire siren from an external resource](https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Calling-the-fire-siren-from-an-external-resource)
-  *[Whitelisting the fire siren](https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Whitelisting-the-fire-siren)
+  * [Whitelisting the fire siren](https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Whitelisting-the-fire-siren)
