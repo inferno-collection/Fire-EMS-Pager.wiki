@@ -15,6 +15,7 @@ For example:
 	"pager"		:	true,
 	"page"		:	true,
 	"firesiren"	:	true,
+	"cancelpage"	:	true,
 	"hearsiren"	:	true
 }
 ```
@@ -50,6 +51,8 @@ AddEventHandler("fire-ems-pager:whitelistCheck", function()
 	whitelist.command.page = false
 	-- Boolean for whether player is whitelisted for firesiren command
 	whitelist.command.firesiren = false
+	-- Boolean for whether player is whitelisted for cancelpage command
+	whitelist.command.cancelpage= false
 	-- Boolean for whether player is whitelisted to hear fire sirem
 	whitelist.command.hearsiren = false
 	-- Collect all the data from the whitelist.json file
@@ -67,6 +70,7 @@ AddEventHandler("fire-ems-pager:whitelistCheck", function()
 				whitelist.command.pager = wId.pager
 				whitelist.command.page = wId.page
 				whitelist.command.firesiren = wId.firesiren
+				whitelist.command.cancelpage = wId.cancelpage
 				whitelist.command.hearsiren = wId.hearsiren
 				-- Break the loop, no more searching needed
 				break
@@ -85,6 +89,7 @@ AddEventHandler("fire-ems-pager:whitelistCheck", function()
 		whitelist.command.pager = true
 		whitelist.command.page = true
 		whitelist.command.firesiren = true
+		whitelist.command.cancelpage= true
 		whitelist.command.hearsiren = true
 	end	
 	TriggerClientEvent("fire-ems-pager:return:whitelistCheck", source, whitelist.command)
@@ -107,6 +112,8 @@ whitelist.command.pager = false
 whitelist.command.page = false
 -- Boolean for whether player is whitelisted for firesiren command
 whitelist.command.firesiren = false
+-- Boolean for whether player is whitelisted for cancelpage command
+whitelist.command.cancelpage = false
 ```
 9. Add this code directly below that section:
 ```lua
@@ -123,6 +130,7 @@ else
 	whitelist.command.pager = true
 	whitelist.command.page = true
 	whitelist.command.firesiren = true
+	whitelist.command.cancelpage = true
 end
 ```
 11. Add this line of code below the other similar looking lines
