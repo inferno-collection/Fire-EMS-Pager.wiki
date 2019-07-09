@@ -11,8 +11,13 @@
 ### /pager
 ##### From already being tuned on, will turn off pager.
 ***
-### /page <tones\>
-##### If no other tones are currently being paged, will page entered tones. Put a space between each tone.
+### /page <tones\> {<-\> Details go here, such as location and call details.}
+##### If no other tones are currently being paged, will page entered tones, and if a `-` and further text added, with show message with details. Put a space between each tone, and make sure to add a `-` before adding deails, as seen below.
+##### Ex: `/page fire medical - New Call Assignment in Sandy Shores`
+##### Ex: `/page medical other`
+***
+### /cancelpage
+##### Post a sound and shows a message indicating the call has been canceled.
 ***
 ### /firesiren <stations\>
 ##### If no other sirens are currently being sounded, will sound fire siren at entered stations. Put a space between each station.
