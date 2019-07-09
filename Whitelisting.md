@@ -26,7 +26,8 @@ By default, the file contains one entry, as seen here:
 		"steamhex"	:	"steam:1100001076264E1",
 		"pager"		:	true,
 		"page"		:	true,
-		"firesiren"	:	true
+		"firesiren"	:	true,
+		"cancelpage"	:	true
 	}
 ]
 ```
@@ -34,6 +35,7 @@ By default, the file contains one entry, as seen here:
 * `pager` - Whether or not this person can use the pager command
 * `page` - Whether or not this person can use the page command
 * `firesiren` - Whether or not this person can use the firesiren command
+* `cancelpage` - Whether or not this person can use the cancelpage command
 
 To add more users, simply copy the entry, making sure to add a `,` after each entry, except the last entry, as seen here:
 ```json
@@ -42,19 +44,22 @@ To add more users, simply copy the entry, making sure to add a `,` after each en
 		"steamhex"	:	"steam:1",
 		"pager"		:	true,
 		"page"		:	true,
-		"firesiren"	:	true
+		"firesiren"	:	true,
+		"cancelpage"	:	true
 	},
 	{
 		"steamhex"	:	"steam:2",
 		"pager"		:	true,
 		"page"		:	true,
-		"firesiren"	:	true
+		"firesiren"	:	true,
+		"cancelpage"	:	true
 	},
 	{
 		"steamhex"	:	"steam:3",
 		"pager"		:	true,
 		"page"		:	true,
-		"firesiren"	:	true
+		"firesiren"	:	true,
+		"cancelpage"	:	true
 	}
 ]
 ```
