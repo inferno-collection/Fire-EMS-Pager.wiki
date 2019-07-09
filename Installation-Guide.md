@@ -9,7 +9,8 @@
 2. Open the top level folder "Inferno-Fire-EMS-Pager-master".
 3. Move the "[inferno collection]" folder into your resources folder for your server.
 4. Add `start inferno-fire-ems-pager` to your server.cfg file.
-5. Enjoy!
+5. Restart your server.
+6. Enjoy!
 
 ***
 
