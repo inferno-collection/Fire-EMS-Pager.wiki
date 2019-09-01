@@ -1,23 +1,135 @@
-# How to add custom tones
-### This works for both adding new tones, as well as replacing default tones
-
+# How to sound the fire siren from an external resource
+### If you want to connect the Fire/EMS Pager + Fire Siren resource with other resources, follow this guide.
+##### > Warning: Advanced Tutorial
 ***
-### Video Tutorial
-[![Watch the Video Tutorial](https://img.youtube.com/vi/7ri7Ubpy7t8/maxresdefault.jpg)](https://www.youtube.com/watch?v=7ri7Ubpy7t8&start=277)
-***
-
 1. Open the top level folder (resources/[inferno-collection]/inferno-fire-ems-pager)
-2. Open the `client.lua` file
-3. Find the config, then the list of tones, near the top
-4. Add your new tone to the end, making sure to add `,`s where needed. For example:
+2. Open the `__resource.lua` file
+3. Find this section, near the middle:
 ```lua
--- List of tones that can be paged, read the wiki page below to learn how to add more
--- https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Adding-custom-tones
-Config.Tones = {"medical", "rescue", "fire", "other", "mynewtone"}
+-- Client Script
+client_script "client.lua"
+
+-- Server Script
+server_script "server.lua"
+
+-- NUI Page
+ui_page "html/index.html"
 ```
-5. Add the tone MP3 sound file with the same name to the `html/sounds` folder.
-6. Enjoy!
+4. Add the following entry under `ui_page "html/index.html"`:
+```lua
+-- Export function
+export "SoundFireSiren"
+```
+5. Open the `client.lua` file
+6. Find this section, near the middle:
+```lua
+-- /firesiren command
+-- Used to play a fire siren at a specific station/s
+RegisterCommand("firesiren", function(Source, Args)
+	-- Check if the player is whitelisted to use this command
+	if Whitelist.Command.firesiren then
+		-- If fire sirens are not already being sounded
+		if not FireSiren.Enabled then
+
+		...
+
+		-- If sirens are already being sounded
+		else
+			-- Draw new notification on client's screen
+			NewNoti("~r~~h~Sirens are already being sounded!", true)
+		end
+	-- If player is not whitelisted
+	else
+		-- Draw error message on player screen
+		NewNoti("~r~You are not whitelisted for this command.", true)
+	end
+end)
+```
+7. Replace that entire section with the following:
+```lua
+-- Base fire siren command
+-- Used to play a fire siren at a specific station/s
+RegisterCommand("firesiren", function(source, Args)
+	SoundFireSiren(Args)
+end)
+```
+8. Find this section, near the bottom:
+```lua
+-- Draws notification on client's screen
+function NewNoti(Text, Flash)
+	-- Tell GTA that a string will be passed
+	SetNotificationTextEntry("STRING")
+	-- Pass temporary variable to notification
+	AddTextComponentString(Text)
+	-- Draw new notification on client's screen
+	DrawNotification(Flash, true)
+end
+```
+9. Add this code above that function:
+```lua
+-- Sounds fire siren
+-- Check if the player is whitelisted to use this command
+function SoundFireSiren(Args)
+	-- Check if the player is whitelisted to use this command
+	if Whitelist.Command.firesiren then
+		-- If fire sirens are not already being sounded
+		if not FireSiren.Enabled then
+			-- Local array to store stations to be sounded
+			local ToBeSirened = {}
+			-- Loop though all the stations provided in the command
+			for _, ProvidedStation in ipairs(Args) do
+				-- Loop through all the valid stations
+				for _, ValidStation in ipairs(FireSiren.Stations) do
+					-- If a provided station matches a valid station
+					if ProvidedStation:lower() == ValidStation.Name then
+						ValidStation.x, ValidStation.y, ValidStation.z = table.unpack(ValidStation.Loc)
+						table.insert(ToBeSirened, ValidStation)
+					end
+				end
+			end
+
+			-- If the number of originally provided stations matches
+			-- the number of stations, and there where stations acutally
+			-- provided in the first place
+			if not #Args ~= #ToBeSirened and #Args ~= 0 then
+				-- Create a temporary variable to add more text to
+				local NotificationText = "~g~Sounding:~y~"
+				-- Loop though all stations
+				for _, Station in ipairs(ToBeSirened) do
+					-- Add station to temporary variable
+					NotificationText = NotificationText .. " " .. Station.Name:upper()
+				end
+				-- Draw new notification on client's screen
+				NewNoti(NotificationText, false)
+				-- Bounces stations off of server
+				TriggerServerEvent("fire-ems-pager:SoundSirens", ToBeSirened)
+			-- If there is a mismatch, i.e. invalid/no stations/s provided
+			else
+				-- Draw new notification on client's screen
+				NewNoti("~r~~h~Invalid stations for sounding, please check your command arguments.", true)
+			end
+		-- If sirens are already being sounded
+		else
+			-- Draw new notification on client's screen
+			NewNoti("~r~~h~Sirens are already being sounded!", true)
+		end
+	-- If player is not whitelisted
+	else
+		-- Draw error message on player screen
+		NewNoti("~r~You are not whitelisted for this command.", true)
+	end
+end)
+```
+10. You can now call this function from any resource, using this code:
+```lua
+exports["inferno-fire-ems-pager"]:SoundFireSiren(Stations)
+```
+Where `Stations` is an array containing the name/s of the station/s to be sounded, with each station being a new element in said array, for example:
+```lua
+Stations = {"pb", "fz", "ss"}
+```
+11. Enjoy!
 ***
-Note: Make sure your MP3 file name and the name in `client.lua` are all the same, and **make sure the name is in all lowercase**. If you add a tone longer than 7 seconds, you will need to edit `config.WaitTime = 7500` in the config of your `client.lua` file; however, please note this is not advised, as FiveM does not like large sound files. If you tone abruptly stops playing halfway through a page, or repeats a few times, this is the issue, and you will need to reduce its file size.
+Note: Whitelisting still applies, if enabled. Passing incorrect stations, or an invalid argument will break your script, ensure you are passing an array, and never trust user input!
 
 If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact me on Discord](https://discord.gg/5GZ3Jzt).
