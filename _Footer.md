@@ -1,1 +1,1 @@
-[Discord](https://discord.gg/5GZ3Jzt) | [Inferno Youtube](https://www.youtube.com/channel/UCRPYa8ZryRy3wjQ9av9RW0Q)
+[Inferno Collection Website](https://inferno-collection.com/) | [Discord](https://discord.gg/5GZ3Jzt) | [Inferno Youtube](https://www.youtube.com/channel/UCRPYa8ZryRy3wjQ9av9RW0Q)
