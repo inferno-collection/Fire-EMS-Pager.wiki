@@ -21,28 +21,30 @@ ui_page "html/index.html"
 ui_page "html/index.html"
 
 -- Export function
-export "soundFireSiren"
+export "SoundFireSiren"
 ```
 5. Open the `client.lua` file
 6. Find this section, near the middle:
 ```lua
--- Base fire siren command
+-- /firesiren command
 -- Used to play a fire siren at a specific station/s
-RegisterCommand("firesiren", function(source, args)
+RegisterCommand("firesiren", function(Source, Args)
 	-- Check if the player is whitelisted to use this command
-	if whitelist.command.firesiren then
+	if Whitelist.Command.firesiren then
 		-- If fire sirens are not already being sounded
-		if not fireSiren.enabled then
-		...
+		if not FireSiren.Enabled then
+			-- Local array to store stations to be sounded
+			local ToBeSirened = {}
+			...
 		-- If sirens are already being sounded
 		else
 			-- Draw new notification on client's screen
-			newNoti("~r~~h~Sirens are already being sounded!", true)
+			NewNoti("~r~~h~Sirens are already being sounded!", true)
 		end
 	-- If player is not whitelisted
 	else
 		-- Draw error message on player screen
-		newNoti("~r~You are not whitelisted for this command.", true)
+		NewNoti("~r~You are not whitelisted for this command.", true)
 	end
 end)
 ```
@@ -50,88 +52,82 @@ end)
 ```lua
 -- Base fire siren command
 -- Used to play a fire siren at a specific station/s
-RegisterCommand("firesiren", function(source, args)
-	soundFireSiren(args)
+RegisterCommand("firesiren", function(Source, Args)
+	SoundFireSiren(Args)
 end)
 ```
 8. Find this section, near the bottom:
 ```lua
 -- Draws notification on client's screen
-function newNoti(text, flash)
+function NewNoti(Text, Flash)
 	-- Tell GTA that a string will be passed
 	SetNotificationTextEntry("STRING")
 	-- Pass temporary variable to notification
-	AddTextComponentString(text)
+	AddTextComponentString(Text)
 	-- Draw new notification on client's screen
-	DrawNotification(flash, true)
+	DrawNotification(Flash, true)
 end
 ```
 9. Add this code above that function:
 ```lua
 -- Sounds fire siren
 -- Check if the player is whitelisted to use this command
-function soundFireSiren(args)
-	if whitelist.command.firesiren then
+function soundFireSiren(Args)
+	-- Check if the player is whitelisted to use this command
+	if Whitelist.Command.firesiren then
 		-- If fire sirens are not already being sounded
-		if not fireSiren.enabled then
+		if not FireSiren.Enabled then
 			-- Local array to store stations to be sounded
-			local toBeSirened = {}
+			local ToBeSirened = {}
 			-- Loop though all the stations provided in the command
-			for z, providedStation in ipairs(args) do
+			for _, ProvidedStation in ipairs(Args) do
 				-- Loop through all the valid stations
-				for x, validStation in ipairs(fireSiren.stations) do
+				for _, ValidStation in ipairs(FireSiren.Stations) do
 					-- If a provided station matches a valid station
-					if providedStation:lower() == validStation.name then
-						-- Temporary array for station information
-						local newStation = {}
-						-- Add station name to new array
-						newStation.name = validStation.name
-						-- Vector3's cannot be sent to the server, so it is
-						-- stored as 3 new variables and add it to new array
-						newStation.x, newStation.y, newStation.z = table.unpack(validStation.loc)
-						-- Add it to the list of stations to be sounded
-						table.insert(toBeSirened, newStation)
+					if ProvidedStation:lower() == ValidStation.Name then
+						ValidStation.x, ValidStation.y, ValidStation.z = table.unpack(ValidStation.Loc)
+						table.insert(ToBeSirened, ValidStation)
 					end
 				end
 			end
-			
+
 			-- If the number of originally provided stations matches
 			-- the number of stations, and there where stations acutally
 			-- provided in the first place
-			if not #args ~= #toBeSirened and #args ~= 0 then
+			if not #Args ~= #ToBeSirened and #Args ~= 0 then
 				-- Create a temporary variable to add more text to
-				local notificationText = "~g~Sounding:~y~"
+				local NotificationText = "~g~Sounding:~y~"
 				-- Loop though all stations
-				for z, station in ipairs(toBeSirened) do
+				for _, Station in ipairs(ToBeSirened) do
 					-- Add station to temporary variable
-					notificationText = notificationText .. " " .. station.name:upper()
+					NotificationText = NotificationText .. " " .. Station.Name:upper()
 				end
 				-- Draw new notification on client's screen
-				newNoti(notificationText, false)
+				NewNoti(NotificationText, false)
 				-- Bounces stations off of server
-				TriggerServerEvent("fire-ems-pager:soundSirens", toBeSirened)
+				TriggerServerEvent("Fire-EMS-Pager:SoundSirens", ToBeSirened)
 			-- If there is a mismatch, i.e. invalid/no stations/s provided
 			else
 				-- Draw new notification on client's screen
-				newNoti("~r~~h~Invalid stations for sounding, please check your command arguments.", true)
+				NewNoti("~r~~h~Invalid stations for sounding, please check your command arguments.", true)
 			end
 		-- If sirens are already being sounded
 		else
 			-- Draw new notification on client's screen
-			newNoti("~r~~h~Sirens are already being sounded!", true)
+			NewNoti("~r~~h~Sirens are already being sounded!", true)
 		end
 	-- If player is not whitelisted
 	else
 		-- Draw error message on player screen
-		newNoti("~r~You are not whitelisted for this command.", true)
+		NewNoti("~r~You are not whitelisted for this command.", true)
 	end
 end
 ```
 10. You can now call this function from any resource, using this code:
 ```lua
-exports["inferno-fire-ems-pager"]:soundFireSiren(stations)
+exports["inferno-fire-ems-pager"]:SoundFireSiren(Stations)
 ```
-Where `stations` is an array containing the name/s of the station/s to be sounded, with each station being a new element in said array, for example:
+Where `Stations` is an array containing the name/s of the station/s to be sounded, with each station being a new element in said array, for example:
 ```lua
 stations = {"pb", "fz", "ss"}
 ```
