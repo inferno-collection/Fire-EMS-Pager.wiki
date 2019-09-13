@@ -19,4 +19,4 @@ start inferno-fire-ems-pager
 
 Note: **Whitelisting is enabled by default**, for info on how to configure or disable it, [see this wiki page](https://github.com/inferno-collection/Fire-EMS-Pager/wiki/Whitelisting). Also, please note that all Inferno Collection resources are stored in the "[inferno collection]" folder, and as you add more Inferno Collection resources, you can just merge the new resources with the old ones.
 
-If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact us on Discord](https://discord.gg/k3Jm6va).
+If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact us on Discord](https://discord.gg/5GZ3Jzt).
