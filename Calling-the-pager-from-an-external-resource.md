@@ -163,6 +163,23 @@ Tones = {"fire", "medical", "rescue"}
 ```
 11. Enjoy!
 ***
+### ALTERNATIVE WAY (Not recommended)
+Paste this code where you want to page tones:
+```lua
+-- Client Scripts
+-- No details
+TriggerServerEvent("Fire-EMS-Pager:PageTones", {"your", "tones", "here"}, false)
+-- With details
+TriggerServerEvent("Fire-EMS-Pager:PageTones", {"your", "tones", "here"}, true, {"Your", "details", "here", "in", "array", "form"})
+
+-- Server Scripts
+-- No details
+TriggerEvent("Fire-EMS-Pager:PageTones", {"your", "tones", "here"}, false)
+-- With details
+TriggerEvent("Fire-EMS-Pager:PageTones", {"your", "tones", "here"}, true, {"Your", "details", "here", "in", "array", "form"})
+```
+This method is not recommended because it not only bypasses whitelisting, but also allows tones to be played right over the top of other tones, as there is no checking if tones are already playing.
+***
 Note: Whitelisting still applies, if enabled. Passing incorrect tones, or an invalid argument will break your script, ensure you are passing an array, and never trust user input!
 
 If you have any troubles, suggestions, feedback, etc, please [check the Wiki](https://github.com/inferno-collection/Fire-EMS-Pager/wiki), [create a new issue](https://github.com/inferno-collection/Fire-EMS-Pager/issues/new), and/or [contact us on Discord](https://discord.gg/5GZ3Jzt).
