@@ -163,7 +163,7 @@ Tones = {"fire", "medical", "rescue"}
 ```
 11. Enjoy!
 ***
-### ALTERNATIVE WAY (Not recommended)
+### ALTERNATIVE METHOD (Not recommended)
 Paste this code where you want to page tones:
 ```lua
 -- Client Scripts
