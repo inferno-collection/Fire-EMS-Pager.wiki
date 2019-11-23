@@ -75,6 +75,8 @@ You can also use the `/pagerwhitelist` in-game, however, please note that if you
 [{"steamhex":"steam:123456789","pager":true,"page":true,"firesiren":true,"cancelpage":true,"pagerwhitelist":true},{"steamhex":"steam:987654321","pager":true,"page":true,"firesiren":true,"cancelpage":true,"pagerwhitelist":true},{"steamhex":"steam:192873465","pager":true,"page":true,"firesiren":true,"cancelpage":true,"pagerwhitelist":true}]
 ```
 
+To use `/pagerwhitelist`, simply type `/pagerwhitelist`, followed by the server ID of the user, or any user's steamhex, then the commands you want them to have access to. For example: `/pagerwhitelist5 pager page`.
+
 ***
 ### Ace Permissions
 
