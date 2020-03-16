@@ -29,21 +29,13 @@ export "SoundFireSiren"
 -- /firesiren command
 -- Used to play a fire siren at a specific station/s
 RegisterCommand("firesiren", function(Source, Args)
-	-- Check if the player is whitelisted to use this command
 	if Whitelist.Command.firesiren then
-		-- If fire sirens are not already being sounded
-		if not FireSiren.Enabled then
-			-- Local array to store stations to be sounded
-			local ToBeSirened = {}
-			...
-		-- If sirens are already being sounded
-		else
-			-- Draw new notification on client's screen
-			NewNoti("~r~~h~Sirens are already being sounded!", true)
-		end
+		local ToBeSirened = {}
+
+		...
+
 	-- If player is not whitelisted
 	else
-		-- Draw error message on player screen
 		NewNoti("~r~You are not whitelisted for this command.", true)
 	end
 end)
@@ -60,12 +52,14 @@ end)
 ```lua
 -- Draws notification on client's screen
 function NewNoti(Text, Flash)
-	-- Tell GTA that a string will be passed
-	SetNotificationTextEntry("STRING")
-	-- Pass temporary variable to notification
-	AddTextComponentString(Text)
-	-- Draw new notification on client's screen
-	DrawNotification(Flash, true)
+	if not Config.DisableAllMessages then
+		-- Tell GTA that a string will be passed
+		SetNotificationTextEntry("STRING")
+		-- Pass temporary variable to notification
+		AddTextComponentString(Text)
+		-- Draw new notification on client's screen
+		DrawNotification(Flash, true)
+	end
 end
 ```
 9. Add this code above that function:
@@ -73,52 +67,48 @@ end
 -- Sounds fire siren
 -- Check if the player is whitelisted to use this command
 function soundFireSiren(Args)
-	-- Check if the player is whitelisted to use this command
 	if Whitelist.Command.firesiren then
-		-- If fire sirens are not already being sounded
-		if not FireSiren.Enabled then
-			-- Local array to store stations to be sounded
-			local ToBeSirened = {}
-			-- Loop though all the stations provided in the command
-			for _, ProvidedStation in ipairs(Args) do
-				-- Loop through all the valid stations
-				for _, ValidStation in ipairs(FireSiren.Stations) do
-					-- If a provided station matches a valid station
-					if ProvidedStation:lower() == ValidStation.Name then
+		local ToBeSirened = {}
+		-- Loop though all the stations provided in the command
+		for _, ProvidedStation in ipairs(Args) do
+			-- Loop through all the valid stations
+			for _, ValidStation in ipairs(FireSiren.Stations) do
+				-- If a provided station matches a valid station
+				if ProvidedStation:lower() == ValidStation.Name then
+					-- If station is not already playing a siren
+					if not FireSiren.EnabledStations[ProvidedStation:lower()] then
 						ValidStation.x, ValidStation.y, ValidStation.z = table.unpack(ValidStation.Loc)
 						table.insert(ToBeSirened, ValidStation)
+						-- Station is already playing a siren
+					else
+						NewNoti("~r~~h~One or more stations provided are already sounding!", true)
+						return
 					end
 				end
 			end
+		end
 
-			-- If the number of originally provided stations matches
-			-- the number of stations, and there where stations acutally
-			-- provided in the first place
-			if not #Args ~= #ToBeSirened and #Args ~= 0 then
-				-- Create a temporary variable to add more text to
-				local NotificationText = "~g~Sounding:~y~"
-				-- Loop though all stations
-				for _, Station in ipairs(ToBeSirened) do
-					-- Add station to temporary variable
-					NotificationText = NotificationText .. " " .. Station.Name:upper()
-				end
-				-- Draw new notification on client's screen
-				NewNoti(NotificationText, false)
-				-- Bounces stations off of server
-				TriggerServerEvent("Fire-EMS-Pager:SoundSirens", ToBeSirened)
-			-- If there is a mismatch, i.e. invalid/no stations/s provided
-			else
-				-- Draw new notification on client's screen
-				NewNoti("~r~~h~Invalid stations for sounding, please check your command arguments.", true)
+		-- If the number of originally provided stations matches
+		-- the number of stations, and there where stations acutally
+		-- provided in the first place
+		if not #Args ~= #ToBeSirened and #Args ~= 0 then
+			-- Create a temporary variable to add more text to
+			local NotificationText = "~g~Sounding:~y~"
+			-- Loop though all stations
+			for _, Station in ipairs(ToBeSirened) do
+				TriggerServerEvent("Fire-EMS-Pager:StoreSiren", Station)
+				-- Add station to temporary variable
+				NotificationText = NotificationText .. " " .. Station.Name:upper()
 			end
-		-- If sirens are already being sounded
+			NewNoti(NotificationText, false)
+			Citizen.Wait(2000)
+			TriggerServerEvent("Fire-EMS-Pager:SoundSirens", ToBeSirened)
+		-- If there is a mismatch, i.e. invalid/no stations/s provided
 		else
-			-- Draw new notification on client's screen
-			NewNoti("~r~~h~Sirens are already being sounded!", true)
+			NewNoti("~r~~h~Invalid stations for sounding, please check your command arguments.", true)
 		end
 	-- If player is not whitelisted
 	else
-		-- Draw error message on player screen
 		NewNoti("~r~You are not whitelisted for this command.", true)
 	end
 end
