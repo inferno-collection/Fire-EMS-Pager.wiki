@@ -7,7 +7,7 @@
 
 1. [Download the latest version of the resource](https://github.com/inferno-collection/Fire-EMS-Pager/releases).
 2. Open the top level folder "Inferno-Fire-EMS-Pager-master".
-3. Move the "[inferno collection]" folder into your resources folder.
+3. Move the "[inferno collection]" folder into your `resources/[local]` folder.
 4. Add the following to your `server.cfg` file:
 ```
 start inferno-fire-ems-pager
