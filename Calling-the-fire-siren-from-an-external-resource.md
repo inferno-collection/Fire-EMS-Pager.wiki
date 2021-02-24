@@ -115,7 +115,7 @@ end
 ```
 10. You can now call this function from any resource, using this code:
 ```lua
-exports["inferno-fire-ems-pager"]:SoundFireSiren(Stations)
+exports["inferno-fire-ems-pager"]:SoundFireSiren(stations)
 ```
 Where `Stations` is an array containing the name/s of the station/s to be sounded, with each station being a new element in said array, for example:
 ```lua
